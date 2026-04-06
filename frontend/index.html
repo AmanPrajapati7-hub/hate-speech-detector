@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClearVoice - Hate Speech Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/home.css"/>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">ClearVoice</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="pages/about.html">About</a></li>
+        <li><a href="pages/how-it-works.html">How It Works</a></li>
+        <li><a href="pages/detect.html">Live Detection</a></li>
+        <li><a href="pages/contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="window.location.href='pages/detect.html'">Try It Now</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">NLP + Machine Learning Research Project</div>
+    <h1 class="hero-title">
+      Making online discourse<br/>
+      <em>safer, one tweet at a time</em>
+    </h1>
+    <p class="hero-sub">
+      An end-to-end hate speech detection system built with Python, scikit-learn,
+      and natural language processing — trained on real-world Twitter data.
+    </p>
+    <div class="hero-actions">
+      <a href="pages/detect.html" class="btn-primary">Analyze Text</a>
+      <a href="pages/how-it-works.html" class="btn-secondary">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">94.2%</span>
+        <span class="stat-label">Model Accuracy</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">25K+</span>
+        <span class="stat-label">Training Samples</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Classification Labels</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <section class="features">
+    <div class="features-inner">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        </div>
+        <h3>Real-Time Analysis</h3>
+        <p>Paste any tweet or text snippet and receive an instant classification with confidence score.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3>Three-Class Detection</h3>
+        <p>Classifies text as Hate Speech, Offensive Language, or Neither — with probability breakdown.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </div>
+        <h3>REST API Ready</h3>
+        <p>Built with Flask — plug directly into any app. Clean JSON responses for easy integration.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </div>
+        <h3>Research-Backed</h3>
+        <p>Trained on the Davidson et al. hate speech dataset. Methodology documented thoroughly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT LOOKS PREVIEW -->
+  <section class="preview-section">
+    <div class="preview-inner">
+      <div class="preview-text">
+        <span class="section-label">The Pipeline</span>
+        <h2>From raw tweet to classification in milliseconds</h2>
+        <p>
+          The system ingests raw text, cleans it using NLP preprocessing,
+          transforms it with TF-IDF vectorization, and passes it through
+          a trained logistic regression classifier.
+        </p>
+        <a href="pages/how-it-works.html" class="btn-outline">Explore the Pipeline</a>
+      </div>
+      <div class="preview-visual">
+        <div class="pipeline-mini">
+          <div class="pipe-step">
+            <span class="pipe-num">01</span>
+            <span class="pipe-label">Text Input</span>
+          </div>
+          <div class="pipe-arrow">&#8594;</div>
+          <div class="pipe-step">
+            <span class="pipe-num">02</span>
+            <span class="pipe-label">Preprocessing</span>
+          </div>
+          <div class="pipe-arrow">&#8594;</div>
+          <div class="pipe-step">
+            <span class="pipe-num">03</span>
+            <span class="pipe-label">TF-IDF</span>
+          </div>
+          <div class="pipe-arrow">&#8594;</div>
+          <div class="pipe-step highlight">
+            <span class="pipe-num">04</span>
+            <span class="pipe-label">Prediction</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <h2>See the model in action</h2>
+    <p>No sign-up required. Paste any text and get an instant result.</p>
+    <a href="pages/detect.html" class="btn-primary">Open Live Detection</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">ClearVoice</span>
+        <p>Hate Speech Detection using NLP and Machine Learning.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/how-it-works.html">How It Works</a>
+        <a href="pages/detect.html">Live Detection</a>
+        <a href="pages/contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">Built as an academic research project. &copy; 2025</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Live Detection - ClearVoice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/inner-pages.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">ClearVoice</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="detect.html" class="active">Live Detection</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="window.location.href='detect.html'">Try It Now</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="section-label">Live Detection</span>
+    <h1>Analyze text in real time</h1>
+    <p>Paste any text below and the model will classify it instantly. The backend API must be running locally.</p>
+  </div>
+
+  <main class="content-wrapper">
+    <div class="detect-layout">
+
+      <!-- MAIN DETECT PANEL -->
+      <div class="detect-main">
+        <h2>Text Analysis</h2>
+        <p class="subtitle">Enter up to 500 characters. The model was trained on English-language Twitter data.</p>
+
+        <div class="textarea-wrap">
+          <textarea
+            class="detect-textarea"
+            id="inputText"
+            placeholder="Type or paste text here to analyze..."
+            maxlength="500"
+            spellcheck="false"
+          ></textarea>
+        </div>
+        <div class="char-count"><span id="charCount">0</span> / 500</div>
+
+        <div class="detect-controls">
+          <button class="btn-detect" id="detectBtn" onclick="analyzeText()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Analyze Text
+          </button>
+          <button class="btn-clear" onclick="clearAll()">Clear</button>
+        </div>
+
+        <div class="loading-spinner" id="loadingSpinner">
+          <div class="spinner"></div>
+          <span>Analyzing text...</span>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+          Could not connect to the backend. Make sure the Flask server is running on port 5000.
+          <br/><br/>
+          Run this in your terminal: <code style="background:rgba(220,38,38,0.1);padding:2px 6px;border-radius:4px;">python app.py</code>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="result-area" id="resultArea">
+          <div class="result-label">Classification Result</div>
+          <div class="result-badge" id="resultBadge">
+            <span class="dot"></span>
+            <span id="resultText">—</span>
+          </div>
+
+          <div class="result-label" style="margin-top:8px;">Confidence Breakdown</div>
+          <div class="confidence-bars">
+            <div class="conf-row">
+              <span class="conf-label">Hate Speech</span>
+              <div class="conf-track"><div class="conf-fill hate" id="hateBar"></div></div>
+              <span class="conf-pct" id="hatePct">0%</span>
+            </div>
+            <div class="conf-row">
+              <span class="conf-label">Offensive Language</span>
+              <div class="conf-track"><div class="conf-fill offense" id="offenseBar"></div></div>
+              <span class="conf-pct" id="offensePct">0%</span>
+            </div>
+            <div class="conf-row">
+              <span class="conf-label">Neither</span>
+              <div class="conf-track"><div class="conf-fill neither" id="neitherBar"></div></div>
+              <span class="conf-pct" id="neitherPct">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="detect-sidebar">
+        <div class="sidebar-card">
+          <h4>Try an Example</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="example-btn" onclick="setExample(this)" data-text="I love how diverse our community has become. Everyone brings something unique and valuable to the table.">
+              Neutral positive text
+            </button>
+            <button class="example-btn" onclick="setExample(this)" data-text="This is the worst product I have ever used. Absolute garbage, totally useless.">
+              Offensive but not hateful
+            </button>
+            <button class="example-btn" onclick="setExample(this)" data-text="The weather today is absolutely perfect. I could stay outside all day.">
+              Clearly neutral text
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h4>About the Labels</h4>
+          <ul>
+            <li><strong style="color:var(--danger)">Hate Speech</strong> — targets a person or group based on a protected characteristic</li>
+            <li><strong style="color:var(--warning)">Offensive Language</strong> — rude or hurtful but not targeting protected groups</li>
+            <li><strong style="color:var(--success)">Neither</strong> — neutral or positive language</li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card">
+          <h4>API Status</h4>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;">
+            <span id="apiDot" style="width:8px;height:8px;border-radius:50%;background:var(--border);display:inline-block;transition:background 0.3s;"></span>
+            <span id="apiStatus" style="color:var(--ink-muted);">Checking...</span>
+          </div>
+          <p style="font-size:12px;color:var(--ink-muted);margin-top:10px;line-height:1.6;">
+            The Flask backend must be running at <code style="background:var(--bg);padding:1px 5px;border-radius:3px;">localhost:5000</code>
+          </p>
+        </div>
+
+        <div class="sidebar-card">
+          <h4>How to Start Backend</h4>
+          <ul>
+            <li>Open a terminal in VS Code</li>
+            <li>Navigate to the <code>backend/</code> folder</li>
+            <li>Run: <code>python app.py</code></li>
+            <li>You should see "Running on http://127.0.0.1:5000"</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">ClearVoice</span>
+        <p>Hate Speech Detection using NLP and Machine Learning.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="detect.html">Live Detection</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">Built as an academic research project. &copy; 2025</p>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/detect.js"></script>
+</body>
+</html>

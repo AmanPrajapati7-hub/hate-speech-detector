@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About the Project - ClearVoice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/inner-pages.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">ClearVoice</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="detect.html">Live Detection</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="window.location.href='detect.html'">Try It Now</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="section-label">About the Project</span>
+    <h1>Why hate speech detection matters</h1>
+    <p>An academic research project exploring machine learning solutions for identifying harmful content in social media text.</p>
+  </div>
+
+  <main class="content-wrapper">
+
+    <!-- OVERVIEW CARD -->
+    <section class="card-section">
+      <div class="two-col">
+        <div>
+          <h2>Project Overview</h2>
+          <p>
+            Hate speech on social media platforms causes real-world harm to individuals and communities.
+            Manual moderation at scale is impractical. This project builds an automated detection pipeline
+            using classical NLP and machine learning techniques to classify tweets as hate speech,
+            offensive language, or neither.
+          </p>
+          <p>
+            The system achieves over 94% accuracy on the test set using a logistic regression classifier
+            trained on TF-IDF features, with preprocessing steps tailored to Twitter-specific noise.
+          </p>
+        </div>
+        <div class="info-box">
+          <h4>Project Facts</h4>
+          <ul class="fact-list">
+            <li><span>Dataset</span><strong>Davidson et al. (2017)</strong></li>
+            <li><span>Samples</span><strong>25,000+ tweets</strong></li>
+            <li><span>Algorithm</span><strong>Logistic Regression</strong></li>
+            <li><span>Vectorizer</span><strong>TF-IDF (n-grams)</strong></li>
+            <li><span>Accuracy</span><strong>94.2%</strong></li>
+            <li><span>F1 Score</span><strong>0.91 (weighted)</strong></li>
+            <li><span>Language</span><strong>Python 3.10</strong></li>
+            <li><span>Framework</span><strong>scikit-learn, Flask</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM STATEMENT -->
+    <section class="text-section">
+      <h2>The Problem</h2>
+      <p>
+        Online hate speech has increased dramatically as social media use has grown globally.
+        Twitter alone processes hundreds of millions of tweets daily, making manual review
+        impossible at scale. Existing keyword-based filters produce high false-positive rates
+        and fail to capture context.
+      </p>
+      <p>
+        The challenge is nuanced: language that is offensive in one context may be acceptable
+        in another. Sarcasm, reclaimed slurs, and cultural references all complicate simple rule-based approaches.
+        A machine learning model trained on labeled examples can learn these subtleties from data.
+      </p>
+    </section>
+
+    <!-- THREE CLASS LABELS -->
+    <section class="text-section">
+      <h2>Classification Labels</h2>
+      <p>The model assigns one of three labels to each input:</p>
+      <div class="label-cards">
+        <div class="label-card danger">
+          <h3>Hate Speech</h3>
+          <p>Language that directly attacks or dehumanizes individuals or groups based on protected characteristics such as race, religion, gender, ethnicity, sexual orientation, disability, or national origin.</p>
+        </div>
+        <div class="label-card warning">
+          <h3>Offensive Language</h3>
+          <p>Language that is rude, profane, or hurtful but does not target a person based on a protected characteristic. Includes insults, slurs used casually, and aggressive rhetoric.</p>
+        </div>
+        <div class="label-card success">
+          <h3>Neither</h3>
+          <p>Normal, neutral, or positive language. The model correctly identifies this large majority class to minimize false positives and ensure the tool is not overly restrictive.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATASET -->
+    <section class="text-section">
+      <h2>Dataset</h2>
+      <p>
+        The project uses the hate speech and offensive language dataset published by
+        Thomas Davidson, Dana Warmsley, Michael Macy, and Ingmar Weber (2017).
+        Tweets were collected using a lexicon of hate speech terms and labeled by
+        CrowdFlower workers, with majority voting used to assign final labels.
+      </p>
+      <div class="dataset-grid">
+        <div class="dataset-stat">
+          <span class="big-num">24,783</span>
+          <span>Total tweets labeled</span>
+        </div>
+        <div class="dataset-stat">
+          <span class="big-num">5.77%</span>
+          <span>Labeled as hate speech</span>
+        </div>
+        <div class="dataset-stat">
+          <span class="big-num">77.43%</span>
+          <span>Labeled as offensive</span>
+        </div>
+        <div class="dataset-stat">
+          <span class="big-num">16.80%</span>
+          <span>Labeled as neither</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGIES -->
+    <section class="text-section">
+      <h2>Technologies Used</h2>
+      <div class="tech-grid">
+        <div class="tech-item">
+          <div class="tech-name">Python</div>
+          <div class="tech-role">Core language for all ML and backend work</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-name">scikit-learn</div>
+          <div class="tech-role">TF-IDF vectorization, model training, evaluation</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-name">NLTK</div>
+          <div class="tech-role">Tokenization, stopword removal, stemming</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-name">pandas</div>
+          <div class="tech-role">Data loading, cleaning, and exploration</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-name">Flask</div>
+          <div class="tech-role">REST API serving the ML model predictions</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-name">HTML / CSS / JS</div>
+          <div class="tech-role">Frontend interface for live detection</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">ClearVoice</span>
+        <p>Hate Speech Detection using NLP and Machine Learning.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="detect.html">Live Detection</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">Built as an academic research project. &copy; 2025</p>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>

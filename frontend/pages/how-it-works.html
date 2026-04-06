@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How It Works - ClearVoice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/inner-pages.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">ClearVoice</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="how-it-works.html" class="active">How It Works</a></li>
+        <li><a href="detect.html">Live Detection</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="window.location.href='detect.html'">Try It Now</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="section-label">Technical Pipeline</span>
+    <h1>How the detection system works</h1>
+    <p>A step-by-step walkthrough of how raw text becomes a classification — from data cleaning to model prediction.</p>
+  </div>
+
+  <main class="content-wrapper">
+
+    <!-- PIPELINE OVERVIEW -->
+    <section class="text-section">
+      <h2>The ML Pipeline</h2>
+      <p>
+        The system follows a classic supervised learning pipeline: raw text is preprocessed,
+        converted to numerical features, fed into a trained classifier, and a label is returned
+        with confidence probabilities. Each step is explained below.
+      </p>
+    </section>
+
+    <!-- STEPS -->
+    <section class="card-section">
+      <div class="pipeline-steps">
+
+        <!-- Step 1 -->
+        <div class="pipeline-step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Text Preprocessing</h3>
+            <p>
+              Raw tweets contain URLs, usernames, hashtags, punctuation, and mixed casing —
+              all noise that makes classification harder. The preprocessing step standardizes
+              the text so the model can focus on meaningful words.
+            </p>
+            <p>Operations applied in order:</p>
+            <ul style="padding-left:20px; color:var(--ink-light); font-size:15px; line-height:2; list-style:disc; margin-bottom:12px;">
+              <li>Lowercase all characters</li>
+              <li>Remove URLs (http://...)</li>
+              <li>Remove @mentions</li>
+              <li>Remove # symbols (keep the word)</li>
+              <li>Remove punctuation and special characters</li>
+              <li>Remove stopwords (common words like "the", "is")</li>
+              <li>Apply stemming (reducing words to their root form)</li>
+            </ul>
+            <div class="step-code">Input:  "@user Immigrants are RUINING our country! Check this: https://link.com"
+Output: "immigr ruin countri check"</div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="pipeline-step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>TF-IDF Vectorization</h3>
+            <p>
+              Machine learning models cannot read text — they need numbers. TF-IDF (Term
+              Frequency - Inverse Document Frequency) converts each piece of text into
+              a numerical vector.
+            </p>
+            <p>
+              TF-IDF scores each word based on how often it appears in this text (TF)
+              balanced against how common it is across the entire dataset (IDF). Words
+              that appear often in hate speech but rarely in normal text get high scores.
+            </p>
+            <p>
+              The model uses <strong>unigrams and bigrams</strong> (single words AND two-word combinations),
+              limited to the top 50,000 features, which captures phrases like
+              "go back" or "you people" that are more meaningful than single words alone.
+            </p>
+            <div class="step-code">Text: "immigr ruin countri"
+
+TF-IDF vector (simplified):
+  immigr:  0.72
+  ruin:    0.61
+  countri: 0.48
+  ... (50,000 dimensions total)</div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="pipeline-step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Classification Model</h3>
+            <p>
+              The TF-IDF vector is passed to a trained Logistic Regression classifier.
+              Despite its simple name, logistic regression is highly effective for
+              text classification tasks and is far less prone to overfitting than complex models.
+            </p>
+            <p>
+              The model was trained on 80% of the labeled dataset and evaluated on the
+              remaining 20% test split. Several algorithms were compared:
+            </p>
+            <table class="model-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Accuracy</th>
+                  <th>F1 Score</th>
+                  <th>Training Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="best">
+                  <td>Logistic Regression</td>
+                  <td>94.2%</td>
+                  <td>0.91</td>
+                  <td>2.3s</td>
+                </tr>
+                <tr>
+                  <td>Naive Bayes</td>
+                  <td>88.7%</td>
+                  <td>0.85</td>
+                  <td>0.4s</td>
+                </tr>
+                <tr>
+                  <td>Random Forest</td>
+                  <td>91.4%</td>
+                  <td>0.88</td>
+                  <td>48.2s</td>
+                </tr>
+                <tr>
+                  <td>SVM (linear kernel)</td>
+                  <td>93.8%</td>
+                  <td>0.90</td>
+                  <td>6.1s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="pipeline-step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Prediction Output</h3>
+            <p>
+              The model outputs a probability distribution across all three classes.
+              The class with the highest probability is the final prediction.
+              These probabilities are returned via the Flask API as JSON.
+            </p>
+            <div class="step-code">API Response (JSON):
+{
+  "prediction": "Hate Speech",
+  "confidence": 0.87,
+  "probabilities": {
+    "Hate Speech":       0.87,
+    "Offensive Language": 0.10,
+    "Neither":           0.03
+  }
+}</div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="pipeline-step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h3>Flask API Layer</h3>
+            <p>
+              The trained model and vectorizer are saved to disk as <code>.pkl</code> files
+              using Python's joblib library. The Flask server loads these files at startup
+              and exposes a single REST endpoint: <code>POST /predict</code>.
+            </p>
+            <p>
+              The frontend sends a JSON request with the user's text. The backend preprocesses it,
+              runs it through the saved vectorizer and classifier, and returns the result as JSON.
+              The entire roundtrip takes under 100 milliseconds.
+            </p>
+            <div class="step-code">Frontend sends:
+  POST /predict
+  { "text": "your tweet text here" }
+
+Backend responds:
+  { "prediction": "Neither", "confidence": 0.94, ... }</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LIMITATIONS -->
+    <section class="text-section">
+      <h2>Known Limitations</h2>
+      <p>
+        This model is a research prototype. It has real limitations that are important to understand:
+      </p>
+      <p>
+        The training data is heavily imbalanced — only about 6% of tweets are labeled as hate speech
+        versus 77% offensive language. This can cause the model to be less sensitive to rare but
+        serious hate speech. The dataset also reflects the biases of the crowd-workers who labeled it.
+      </p>
+      <p>
+        The model does not understand sarcasm, cultural context, or evolving internet slang.
+        It also does not take into account the author's identity, which can change whether
+        a term is reclaimed or harmful. These are open research problems in the NLP community.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">ClearVoice</span>
+        <p>Hate Speech Detection using NLP and Machine Learning.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="detect.html">Live Detection</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">Built as an academic research project. &copy; 2025</p>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>
